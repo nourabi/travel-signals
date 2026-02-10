@@ -1,0 +1,33 @@
+# Maven build output
+**/target/
+**/dependency-reduced-pom.xml
+
+# AWS SAM build artifacts
+**/.aws-sam/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files with secrets
+.env
+env.json
+
+# Compiled class files
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+!**/lib/*.jar

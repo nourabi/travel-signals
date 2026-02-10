@@ -1,0 +1,13 @@
+{
+  "resource": "/price",
+  "path": "/price",
+  "httpMethod": "GET",
+  "queryStringParameters": {
+    "origin": "JFK",
+    "destination": "LHR"
+  },
+  "headers": {
+    "Accept": "application/json"
+  },
+  "isBase64Encoded": false
+}

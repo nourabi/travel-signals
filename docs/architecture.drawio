@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net" modified="2026-02-10T00:00:00.000Z" agent="5.0" version="21.0.0" type="device">
+  <diagram name="Travel Signals Architecture" id="travel-signals-arch">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- AWS Cloud Container -->
+        <mxCell id="aws-cloud" value="AWS Cloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;verticalAlign=top;fontSize=14;fontStyle=1;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="200" y="50" width="700" height="500" as="geometry" />
+        </mxCell>
+        
+        <!-- Client -->
+        <mxCell id="client" value="Client&#xa;(Browser / curl)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="100" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- GetPriceFunction Container -->
+        <mxCell id="get-price-container" value="GetPriceFunction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="100" width="300" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- API Gateway -->
+        <mxCell id="api-gateway" value="API Gateway&#xa;GET /price" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="130" width="100" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- GetPriceHandler Lambda -->
+        <mxCell id="get-price-handler" value="GetPriceHandler&#xa;(Lambda)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="130" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Redis -->
+        <mxCell id="redis" value="Redis&#xa;(Cache)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="200" width="80" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Scraper -->
+        <mxCell id="scraper" value="Scraper&#xa;(Future Service)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="100" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- IngestPricesFunction Container -->
+        <mxCell id="ingest-container" value="IngestPricesFunction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="330" width="300" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- EventBridge -->
+        <mxCell id="eventbridge" value="EventBridge&#xa;FlightPriceScraped" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="360" width="100" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- IngestHandler Lambda -->
+        <mxCell id="ingest-handler" value="IngestHandler&#xa;(Lambda)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="360" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- DynamoDB -->
+        <mxCell id="dynamodb" value="DynamoDB&#xa;(Source of Truth)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="380" width="100" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Arrows -->
+        <!-- Client to API Gateway -->
+        <mxCell id="arrow1" value="GET /price" style="endArrow=classic;html=1;rounded=0;fontSize=10;" edge="1" parent="1" source="client" target="api-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- API Gateway to GetPriceHandler -->
+        <mxCell id="arrow2" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="api-gateway" target="get-price-handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- GetPriceHandler to Redis -->
+        <mxCell id="arrow3" value="1. Check cache" style="endArrow=classic;startArrow=classic;html=1;rounded=0;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="get-price-handler" target="redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- GetPriceHandler to DynamoDB -->
+        <mxCell id="arrow4" value="2. Fallback" style="endArrow=classic;html=1;rounded=0;fontSize=10;dashed=1;" edge="1" parent="1" source="get-price-handler" target="dynamodb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="160" />
+              <mxPoint x="560" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Scraper to EventBridge -->
+        <mxCell id="arrow5" value="Event" style="endArrow=classic;html=1;rounded=0;fontSize=10;" edge="1" parent="1" source="scraper" target="eventbridge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- EventBridge to IngestHandler -->
+        <mxCell id="arrow6" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="eventbridge" target="ingest-handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- IngestHandler to DynamoDB -->
+        <mxCell id="arrow7" value="Store" style="endArrow=classic;html=1;rounded=0;fontSize=10;" edge="1" parent="1" source="ingest-handler" target="dynamodb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- IngestHandler to Redis -->
+        <mxCell id="arrow8" value="Cache" style="endArrow=classic;html=1;rounded=0;fontSize=10;" edge="1" parent="1" source="ingest-handler" target="redis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="390" />
+              <mxPoint x="560" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Legend -->
+        <mxCell id="legend" value="Legend" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="770" y="100" width="120" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="Lambda" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="780" y="125" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="AWS Event" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="780" y="150" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" value="External" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="780" y="175" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend4" value="Database" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="780" y="200" width="60" height="30" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,15 @@
+{
+  "version": "0",
+  "id": "9c5c1f3e-1b5a-4f88-9e7c-abc123",
+  "detail-type": "FlightPriceScraped",
+  "source": "travel-signals.scraper",
+  "time": "2026-02-09T12:00:00Z",
+  "region": "us-east-1",
+  "detail": {
+    "origin": "JFK",
+    "destination": "LHR",
+    "price": 512.99,
+    "currency": "USD",
+    "timestamp": 1707480000
+  }
+}

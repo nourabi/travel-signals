@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+  IngestPricesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Environment:
+        Variables:
+          REDIS_HOST: localhost
+          REDIS_PORT: 6379
+          REDIS_TTL_SECONDS: 600
+          FLIGHT_PRICES_TABLE: FlightPrices
+      CodeUri: .
+      Handler: ingest.IngestHandler::handleRequest
+      Runtime: java17
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: FlightPrices
